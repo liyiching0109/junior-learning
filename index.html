@@ -1,5 +1,284 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>國中特殊需求支持學習網</title><link rel="stylesheet" href="site.css"></head><body>
-<header><div class="wrap"><a class="logo" href="index.html">國中特殊需求支持學習網</a><div class="tools" role="group" aria-label="閱讀輔助設定"><button id="fm" aria-label="縮小字體">A－</button><button id="fp" aria-label="放大字體">A＋</button><button id="sp" aria-pressed="false">寬行距</button><button id="hc" aria-pressed="false">高對比</button><button id="rd" aria-pressed="true">朗讀</button></div></div></header>
-<main class="wrap"><h1>選擇科目</h1><p class="lead">七到九年級的段考與總複習資源。</p><div class="grid" id="subjects"></div></main>
-<script src="data/site-content.js"></script><script src="site.js"></script><script>renderHome()</script></body></html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>國中學習資源網</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #F4F1EC;
+      color: #3D3B38;
+    }
+    .subject-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .subject-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px -6px rgba(61, 59, 56, 0.12);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部導覽列 -->
+  <header class="bg-[#FFFFFF]/80 backdrop-blur-md border-b border-[#E2DDD5] sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <button onclick="showHome()" class="flex items-center gap-2.5 text-left group">
+        <span class="w-8 h-8 rounded-lg bg-[#6B7B8C] text-white flex items-center justify-center font-bold text-sm shadow-sm group-hover:bg-[#5A6978] transition">
+          學
+        </span>
+        <span class="font-bold text-lg tracking-wide text-[#3D3B38]">國中學習資源網</span>
+      </button>
+      <button id="back-btn" onclick="showHome()" class="hidden text-sm font-medium text-[#6B7B8C] hover:text-[#3D3B38] flex items-center gap-1 px-3 py-1.5 rounded-lg hover:bg-[#EFECE6] transition">
+        ← 返回科目總覽
+      </button>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- 首頁：五大科目卡片 -->
+    <section id="home-view">
+      <div class="mb-8 text-center sm:text-left">
+        <h1 class="text-2xl sm:text-3xl font-bold text-[#3D3B38] tracking-wide">請選擇科目</h1>
+        <p class="text-[#78746E] mt-2 text-sm sm:text-base">依照年級與段考進度整理，點選各科目進入查看可用教材與練習遊戲。</p>
+      </div>
+
+      <div id="subject-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- 由 JS 動態產生 -->
+      </div>
+    </section>
+
+    <!-- 科目內頁：段考列表 -->
+    <section id="subject-view" class="hidden">
+      <div id="subject-header" class="mb-8 p-6 rounded-2xl border border-[#E2DDD5] bg-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-3">
+            <span id="detail-badge" class="px-3 py-1 rounded-full text-xs font-semibold text-white"></span>
+            <h2 id="detail-title" class="text-2xl font-bold text-[#3D3B38]"></h2>
+          </div>
+          <p id="detail-subtitle" class="text-sm text-[#78746E] mt-2"></p>
+        </div>
+        <div class="flex items-center gap-4 text-xs text-[#78746E]">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#7A9A8B]"></span>已有教材</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#D8D3CB]"></span>尚未上架</span>
+        </div>
+      </div>
+
+      <div id="sections-container" class="space-y-6">
+        <!-- 由 JS 動態產生 -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="border-t border-[#E2DDD5] bg-[#FFFFFF]/60 py-5 text-center text-xs text-[#8E8A84]">
+    國中學習資源網 • 持續更新中
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 科目基本設定（莫蘭迪配色）
+    // =========================================================================
+    const SUBJECTS = [
+      { id: 'chinese', name: '國文科', desc: '七上至九下段考、總複習', color: '#B07D72', bgLight: '#F6EFED', tag: 'CH' },
+      { id: 'math',    name: '數學科', desc: '七上至九下段考、總複習', color: '#6B7B8C', bgLight: '#EEF1F4', tag: 'MA' },
+      { id: 'english', name: '英文科', desc: '七上至九下段考、總複習、單字卡', color: '#7A9A8B', bgLight: '#EFF4F1', tag: 'EN' },
+      { id: 'social',  name: '社會科', desc: '七上至九下段考、總複習', color: '#C1A16D', bgLight: '#F7F3EB', tag: 'SO' },
+      { id: 'natural', name: '自然科', desc: '七上至九下段考、總複習', color: '#8A819E', bgLight: '#F2F0F5', tag: 'NA' }
+    ];
+
+    // =========================================================================
+    // 2. 段考架構定義（依照年級分組，方便學生瀏覽）
+    // =========================================================================
+    const BASE_STRUCTURE = [
+      {
+        group: '七年級',
+        items: [
+          '七年級上學期第一次段考', '七年級上學期第二次段考', '七年級上學期第三次段考',
+          '七年級下學期第一次段考', '七年級下學期第二次段考', '七年級下學期第三次段考'
+        ]
+      },
+      {
+        group: '八年級',
+        items: [
+          '八年級上學期第一次段考', '八年級上學期第二次段考', '八年級上學期第三次段考',
+          '八年級下學期第一次段考', '八年級下學期第二次段考', '八年級下學期第三次段考'
+        ]
+      },
+      {
+        group: '九年級與複習',
+        items: [
+          '九年級上學期第一次段考', '九年級上學期第二次段考', '九年級上學期第三次段考',
+          '九年級下學期第一次段考', '九年級下學期第二次段考',
+          '總複習'
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. 教材連結設定區（未來要新增資料，只要在對應的陣列中加上 { title, note, url } 即可！）
+    // =========================================================================
+    const RESOURCES = {
+      chinese: {
+        '總複習': [
+          {
+            title: '會考圖表閱讀',
+            note: '國文總複習',
+            url: 'https://liyiching0109.github.io/social-natural-chinese-/chinese/'
+          }
+        ]
+      },
+      math: {
+        // 之後有需要再加入，範例：
+        // '八年級上學期第二次段考': [{ title: '畢氏定理動態評量', note: '互動練習', url: '網址' }]
+      },
+      english: {
+        '單字卡': [
+          {
+            title: '英文單字卡',
+            note: '核心單字練習',
+            url: 'https://liyiching0109.github.io/junior-learning/vocab.html'
+          }
+        ]
+      },
+      social: {
+        '八年級上學期第三次段考': [
+          {
+            title: '社會科搶答（康軒版）',
+            note: '八上第三次段考',
+            url: 'https://liyiching0109.github.io/social-natural-chinese-/social/'
+          }
+        ]
+      },
+      natural: {
+        '八年級上學期第三次段考': [
+          {
+            title: '自然科搶答（翰林版）',
+            note: '八上第三次段考',
+            url: 'https://liyiching0109.github.io/social-natural-chinese-/natural/'
+          }
+        ]
+      }
+    };
+
+    // 計算某個科目目前有幾個教材
+    function countSubjectResources(subjectId) {
+      const subRes = RESOURCES[subjectId] || {};
+      return Object.values(subRes).reduce((sum, list) => sum + list.length, 0);
+    }
+
+    // 渲染首頁五大科目
+    function renderHome() {
+      const grid = document.getElementById('subject-grid');
+      grid.innerHTML = SUBJECTS.map(sub => {
+        const count = countSubjectResources(sub.id);
+        return `
+          <button onclick="openSubject('${sub.id}')" class="subject-card text-left bg-white rounded-2xl p-6 border border-[#E2DDD5] flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-11 h-11 rounded-xl flex items-center justify-center font-bold text-sm tracking-wider" style="background-color: ${sub.bgLight}; color: ${sub.color};">
+                  ${sub.tag}
+                </span>
+                <span class="text-xs font-medium px-2.5 py-1 rounded-full ${count > 0 ? 'bg-[#EFF4F1] text-[#4E6E5F]' : 'bg-[#F3F1ED] text-[#9A958E]'}">
+                  ${count > 0 ? `已有 ${count} 項資源` : '建置中'}
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-[#3D3B38]">${sub.name}</h3>
+              <p class="text-sm text-[#78746E] mt-1.5">${sub.desc}</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-[#F0ECE6] flex items-center justify-between text-xs font-medium" style="color: ${sub.color};">
+              <span>進入科目目錄</span>
+              <span>→</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // 打開特定科目
+    function openSubject(subjectId) {
+      const sub = SUBJECTS.find(s => s.id === subjectId);
+      if (!sub) return;
+
+      document.getElementById('home-view').classList.add('hidden');
+      document.getElementById('subject-view').classList.remove('hidden');
+      document.getElementById('back-btn').classList.remove('hidden');
+
+      const badge = document.getElementById('detail-badge');
+      badge.textContent = sub.tag;
+      badge.style.backgroundColor = sub.color;
+      document.getElementById('detail-title').textContent = sub.name;
+      document.getElementById('detail-subtitle').textContent = sub.desc;
+
+      // 如果是英文科，額外在最後面加上「單字卡」
+      const structure = JSON.parse(JSON.stringify(BASE_STRUCTURE));
+      if (subjectId === 'english') {
+        structure[structure.length - 1].items.push('單字卡');
+      }
+
+      const subRes = RESOURCES[subjectId] || {};
+      const container = document.getElementById('sections-container');
+
+      container.innerHTML = structure.map(sec => `
+        <div class="bg-white rounded-2xl border border-[#E2DDD5] overflow-hidden shadow-sm">
+          <div class="px-5 py-3.5 bg-[#FAF8F5] border-b border-[#EAE5DD] flex items-center gap-2">
+            <span class="w-1.5 h-4 rounded-full" style="background-color: ${sub.color};"></span>
+            <h3 class="font-bold text-[#3D3B38] text-sm sm:text-base">${sec.group}</h3>
+          </div>
+          <div class="divide-y divide-[#F2EEE8]">
+            ${sec.items.map(itemName => {
+              const links = subRes[itemName] || [];
+              const hasLinks = links.length > 0;
+              return `
+                <div class="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${hasLinks ? 'bg-white' : 'bg-[#FCFBF9]'}">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0 ${hasLinks ? 'bg-[#7A9A8B]' : 'bg-[#DDD8D0]'}"></span>
+                    <span class="text-sm sm:text-base font-medium ${hasLinks ? 'text-[#3D3B38]' : 'text-[#9A958E]'}">
+                      ${itemName}
+                    </span>
+                  </div>
+                  <div class="flex flex-wrap gap-2">
+                    ${hasLinks
+                      ? links.map(l => `
+                          <a href="${l.url}" target="_blank" rel="noopener noreferrer"
+                             class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium text-white shadow-sm hover:opacity-90 transition"
+                             style="background-color: ${sub.color};">
+                            <span>${l.title}</span>
+                            ${l.note ? `<span class="text-[11px] bg-white/20 px-1.5 py-0.5 rounded">${l.note}</span>` : ''}
+                            <span class="text-xs">↗</span>
+                          </a>
+                        `).join('')
+                      : `<span class="text-xs text-[#B5B0A8] px-3 py-1.5 rounded-lg bg-[#F4F1EC]">待新增</span>`
+                    }
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 返回首頁
+    function showHome() {
+      document.getElementById('subject-view').classList.add('hidden');
+      document.getElementById('home-view').classList.remove('hidden');
+      document.getElementById('back-btn').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 初始化
+    renderHome();
+  </script>
+</body>
+</html>
