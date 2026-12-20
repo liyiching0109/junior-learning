@@ -78,20 +78,27 @@
 
   </main>
 
-  <!-- 內嵌簡報/PDF 檢視彈窗 -->
-  <div id="embed-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl w-full max-w-5xl h-[85vh] flex flex-col overflow-hidden shadow-2xl border border-[#E2DDD5]">
-      <div class="px-5 py-3.5 bg-[#FAF8F5] border-b border-[#E2DDD5] flex items-center justify-between">
-        <h3 id="modal-title" class="font-bold text-[#3D3B38] text-sm sm:text-base truncate pr-4"></h3>
-        <button onclick="closeEmbedModal()" class="px-3 py-1 rounded-lg text-sm font-medium bg-[#EFECE6] hover:bg-[#E2DDD5] text-[#3D3B38] transition shrink-0">
+  <!-- 內嵌簡報/PDF 檢視彈窗（滿版＋新分頁全螢幕按鈕） -->
+<div id="embed-modal" class="hidden fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-0 sm:p-2">
+  <div class="bg-white w-full h-full sm:rounded-xl flex flex-col overflow-hidden shadow-2xl border border-[#E2DDD5]">
+    <div class="px-4 py-2.5 bg-[#FAF8F5] border-b border-[#E2DDD5] flex items-center justify-between gap-2">
+      <h3 id="modal-title" class="font-bold text-[#3D3B38] text-sm sm:text-base truncate pr-2"></h3>
+      <div class="flex items-center gap-2 shrink-0">
+        <a id="modal-newtab" href="#" target="_blank" rel="noopener noreferrer"
+           class="px-3 py-1 rounded-lg text-sm font-medium bg-[#6B7B8C] hover:bg-[#5A6978] text-white transition">
+          ⤢ 新分頁全螢幕
+        </a>
+        <button onclick="closeEmbedModal()"
+                class="px-3 py-1 rounded-lg text-sm font-medium bg-[#EFECE6] hover:bg-[#E2DDD5] text-[#3D3B38] transition">
           ✕ 關閉
         </button>
       </div>
-      <div class="flex-1 bg-[#F4F1EC] relative">
-        <iframe id="modal-iframe" class="w-full h-full border-0" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
-      </div>
+    </div>
+    <div class="flex-1 bg-[#F4F1EC] relative">
+      <iframe id="modal-iframe" class="w-full h-full border-0" allowfullscreen="true" mozallowfullscreen="true" webkitallowfullscreen="true"></iframe>
     </div>
   </div>
+</div>
 
   <!-- 頁尾 -->
   <footer class="border-t border-[#E2DDD5] bg-[#FFFFFF]/60 py-5 text-center text-xs text-[#8E8A84]">
