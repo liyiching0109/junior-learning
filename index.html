@@ -260,6 +260,7 @@
     function openEmbedModal(title, url) {
       document.getElementById('modal-title').textContent = title;
       document.getElementById('modal-iframe').src = url;
+      document.getElementById('modal-newtab').href = url;
       document.getElementById('embed-modal').classList.remove('hidden');
     }
 
