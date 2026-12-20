@@ -1,0 +1,23 @@
+:root{--bg:#f7f4ec;--ink:#222;--mute:#555;--card:#fff;--line:#c9bfa8;--acc:#1f5fa8}
+html{font-size:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+html.sp body{line-height:2.2;letter-spacing:.05em}
+html.hc{--bg:#000;--ink:#fff;--mute:#ffe600;--card:#000;--line:#fff;--acc:#ffe600}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{background:var(--card);border-bottom:2px solid var(--line)}header .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.logo{font-weight:900;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.tools button{margin-left:4px;padding:6px 10px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:inherit;font-size:.9rem;cursor:pointer}
+.tools button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+h1{font-size:1.7rem;margin:20px 0 4px}.lead{color:var(--mute);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:30px}
+.card{display:block;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--ink);text-decoration:none}
+.card:hover,.card:focus{border-color:var(--acc);outline:none}
+.card .ic{font-size:2rem;display:block}.card b{font-size:1.3rem;display:block}.card small{display:block;color:var(--mute)}
+.card.wide{margin:12px 0 30px}
+.back{display:inline-block;margin:14px 0 0;color:var(--acc)}
+.term{background:var(--card);border:2px solid var(--line);border-radius:12px;margin:10px 0;padding:6px 14px}
+.term summary{cursor:pointer;font-weight:700;padding:8px 0;display:flex;justify-content:space-between;gap:8px}
+.badge{font-weight:400;color:var(--mute);font-size:.9rem}
+.term ul{list-style:none;padding:0;margin:4px 0 10px}.term li a{display:block;padding:10px 12px;border:2px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;margin:6px 0}
+.term li a:hover,.term li a:focus{border-color:var(--acc);outline:none}.term li small{display:block;color:var(--mute)}
+.empty{color:var(--mute);margin:4px 0 10px}

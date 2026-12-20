@@ -1,35 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>國中特殊需求支持學習網</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header><div class="wrap">
-<a class="logo" href="#">國中特殊需求支持學習網</a>
-<div class="tools" role="group" aria-label="閱讀輔助設定">
-<button id="fm" aria-label="縮小字體">A－</button><button id="fp" aria-label="放大字體">A＋</button>
-<button id="sp" aria-pressed="false">寬行距</button><button id="hc" aria-pressed="false">高對比</button><button id="rd" aria-pressed="true">朗讀</button>
-</div></div></header>
-<main>
-<div class="wrap" id="app"></div>
-<div class="wrap">
-<a href="vocab.html"
-   style="display:block;margin:16px 0;padding:18px 20px;border:2px solid currentColor;border-radius:14px;text-decoration:none;color:inherit;font-size:1.2em;font-weight:700">
-  英文單字卡
-  <span style="display:block;font-size:.8em;font-weight:400">基礎 960 字・翻卡片、短期與長期記憶盒</span>
-</a>
-<a href="https://liyiching0109.github.io/social-natural-chinese-/"
-   style="display:block;margin:16px 0;padding:18px 20px;border:2px solid currentColor;border-radius:14px;text-decoration:none;color:inherit;font-size:1.2em;font-weight:700">
-  國中課堂複習遊戲
-  <span style="display:block;font-size:.8em;font-weight:400">社會、自然搶答賽與國文圖表閱讀</span>
-</a>
-</div>
-</main>
-<!-- 新增科目時，在這裡多加一行 script -->
-<script src="data/english.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>國中特殊需求支持學習網</title><link rel="stylesheet" href="site.css"></head><body>
+<header><div class="wrap"><a class="logo" href="index.html">國中特殊需求支持學習網</a><div class="tools" role="group" aria-label="閱讀輔助設定"><button id="fm" aria-label="縮小字體">A－</button><button id="fp" aria-label="放大字體">A＋</button><button id="sp" aria-pressed="false">寬行距</button><button id="hc" aria-pressed="false">高對比</button><button id="rd" aria-pressed="true">朗讀</button></div></div></header>
+<main class="wrap"><h1>選擇科目</h1><p class="lead">七到九年級的段考與總複習資源。</p><div class="grid" id="subjects"></div></main>
+<script src="data/site-content.js"></script><script src="site.js"></script><script>renderHome()</script></body></html>
