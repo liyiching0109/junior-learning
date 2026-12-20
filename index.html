@@ -320,6 +320,7 @@
       const sub = SUBJECTS.find(s => s.id === subjectId);
       if (!sub) return;
 
+      window.location.hash = subjectId;
       document.getElementById('home-view').classList.add('hidden');
       document.getElementById('subject-view').classList.remove('hidden');
       document.getElementById('back-btn').classList.remove('hidden');
@@ -394,14 +395,35 @@
 
     // 返回首頁
     function showHome() {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
       document.getElementById('subject-view').classList.add('hidden');
       document.getElementById('home-view').classList.remove('hidden');
       document.getElementById('back-btn').classList.add('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 初始化
-    renderHome();
+    // 初始化：根據網址 #hash 決定要停留在哪一頁
+    function initPage() {
+      renderHome();
+      const hash = window.location.hash.replace('#', '');
+      if (hash && SUBJECTS.some(s => s.id === hash)) {
+        openSubject(hash);
+      } else {
+        showHome();
+      }
+    }
+
+    // 支援瀏覽器上一頁 / 下一頁切換
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash && SUBJECTS.some(s => s.id === hash)) {
+        openSubject(hash);
+      } else {
+        showHome();
+      }
+    });
+
+    initPage();
   </script>
 </body>
 </html>
