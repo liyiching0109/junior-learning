@@ -212,7 +212,7 @@
       { id: 'english',  name: '英文科',   desc: '七上至九下段考、總複習、單字卡', color: '#7A9A8B', bgLight: '#EFF4F1', tag: 'EN', type: 'exam' },
       { id: 'social',   name: '社會科',   desc: '七上至九下段考、總複習', color: '#C1A16D', bgLight: '#F7F3EB', tag: 'SO', type: 'exam' },
       { id: 'natural',  name: '自然科',   desc: '七上至九下段考、總複習', color: '#8A819E', bgLight: '#F2F0F5', tag: 'NA', type: 'exam' },
-      { id: 'strategy', name: '學習策略', desc: '認知學習、動機態度、環境工具、後設認知', color: '#6E8F98', bgLight: '#EDF3F5', tag: 'ST', type: 'strategy' }
+      { id: 'strategy', name: '學習策略', desc: '會考複習、認知學習、動機態度、環境工具、後設認知', color: '#6E8F98', bgLight: '#EDF3F5', tag: 'ST', type: 'strategy' }
     ];
 
     // =========================================================================
@@ -243,12 +243,13 @@
       }
     ];
 
-    // 學習策略四大架構
+    // 學習策略五大架構
     const STRATEGY_STRUCTURE = [
-      { id: '1.提升認知學習',     desc: '提升認知能力並運用於學習歷程。' },
-      { id: '2.提升動機與態度',   desc: '提升學習動機和態度的方法或策略。' },
-      { id: '3.運用環境與學習工具', desc: '學習環境調整與各種學習工具的運用。' },
-      { id: '4.發展後設認知策略', desc: '與學習相關之自我調整、監控、檢核和時間管理的策略。' }
+      { id: '1.會考全科複習資源', desc: '整合各科會考總複習與跨科衝刺工具。' },
+      { id: '2.提升認知學習',     desc: '提升認知能力並運用於學習歷程。' },
+      { id: '3.提升動機與態度',   desc: '提升學習動機和態度的方法或策略。' },
+      { id: '4.運用環境與學習工具', desc: '學習環境調整與各種學習工具的運用。' },
+      { id: '5.發展後設認知策略', desc: '與學習相關之自我調整、監控、檢核和時間管理的策略。' }
     ];
 
     // =========================================================================
@@ -354,16 +355,23 @@
         ]
       },
       strategy: {
-        '1.提升認知學習': [
+        '1.會考全科複習資源': [
+          {
+            title: '國中會考衝刺',
+            note: 'app',
+            embedUrl: 'https://www.guozhong.app/'
+          }
+        ],
+        '2.提升認知學習': [
           {
             title: '1分鐘閱讀素養',
             note: '電子書',
             embedUrl: 'https://docs.google.com/presentation/d/e/2PACX-1vReLIF8PjIHlC_Ny1N1H5JNLVNz7iZsL86Lc2Ty91j617pR7-Rm7lQgi-_L9TyhEQ/pubembed?start=false&loop=false&delayms=1000'
           }
         ],
-        '2.提升動機與態度': [],
-        '3.運用環境與學習工具': [],
-        '4.發展後設認知策略': []
+        '3.提升動機與態度': [],
+        '4.運用環境與學習工具': [],
+        '5.發展後設認知策略': []
       }
     };
 
